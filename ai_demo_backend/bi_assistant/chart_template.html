@@ -1,0 +1,129 @@
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  {{ plugin_scripts }}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0
+    }
+  </style>
+  <script>
+      (function () {
+        var injectedTheme = '{{ theme }}';
+        function resolveTheme() {
+          var t = (injectedTheme || 'system').toLowerCase();
+          if (t === 'dark') return true;
+          if (t === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function applyTheme() {
+          document.documentElement.classList.toggle('dark', resolveTheme());
+        }
+        applyTheme();
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) { mq.addEventListener('change', applyTheme); }
+          else if (mq.addListener) { mq.addListener(applyTheme); }
+        }
+      })();
+  </script>
+</head>
+
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+  <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2 text-center mt-10">{{ chart_title }}</h2>
+  <p class="text-gray-600 dark:text-gray-300 mb-6 text-center">{{ chart_subtitle }}</p>
+  <div class="px-4">
+    <canvas id="myChart" height="200"></canvas>
+  </div>
+  <script>
+    const rawType = '{{ type }}';
+    const typeMap = { bar: 'bar', horizontal_bar: 'bar', grouped_bar: 'bar', stacked_bar: 'bar', line: 'line', area: 'line', pie: 'pie', donut: 'doughnut', donut_chart: 'doughnut', doughnut: 'doughnut', polar_area: 'polarArea', radar: 'radar', scatter: 'scatter', bubble: 'bubble', heatmap: 'matrix', matrix: 'matrix', histogram: 'histogram', waterfall: 'waterfall', funnel: 'funnel', gauge: 'gauge', treemap: 'treemap', sunburst: 'sunburst', box_plot: 'boxplot', violin: 'violin' };
+    const baseType = typeMap[rawType];
+    if (!baseType) throw new Error('Unsupported type: ' + rawType);
+
+    const isCartesianCore = ['bar', 'line', 'scatter', 'bubble'].includes(baseType);
+    const isPieLike = ['pie', 'doughnut', 'polarArea'].includes(baseType);
+    const isRadial = ['radar'].includes(baseType);
+    const isCartesianPlugin = ['matrix', 'histogram', 'waterfall'].includes(baseType);
+    const isNoAxisPlugin = ['treemap', 'sunburst', 'funnel', 'gauge', 'boxplot', 'violin'].includes(baseType);
+
+    const labels = {{ labels }};
+    let datasets = {{ datasets }};
+    if (rawType === 'area' && baseType === 'line') { datasets = (datasets || []).map(d => ({ ...d, fill: d.fill ?? true })) }
+
+    function toLabel(v) {
+      if (typeof v === 'number') return v.toLocaleString();
+      if (v && typeof v === 'object') {
+        if ('v' in v && typeof v.v === 'number') return v.v.toLocaleString();
+        if ('value' in v && typeof v.value === 'number') return v.value.toLocaleString();
+        const parts = [];
+        if ('x' in v) parts.push(`x: ${Number(v.x).toLocaleString()}`);
+        if ('y' in v) parts.push(`y: ${Number(v.y).toLocaleString()}`);
+        if ('r' in v) parts.push(`r: ${Number(v.r).toLocaleString()}`);
+        return parts.join(', ');
+      }
+      return String(v ?? '');
+    }
+
+    function isDark() { return document.documentElement.classList.contains('dark') }
+    function getPalette() {
+      if (isDark()) {
+        return {
+          text: '#e5e7eb',
+          textStrong: '#f3f4f6',
+          textMuted: '#9ca3af',
+          grid1: '#374151',
+          grid2: '#1f2937',
+        }
+      }
+      return {
+        text: '#1f2937',
+        textStrong: '#111827',
+        textMuted: '#6b7280',
+        grid1: '#e5e7eb',
+        grid2: '#f3f4f6',
+      }
+    }
+
+    function buildOptions() {
+      const p = getPalette();
+      const opts = {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: p.text } },
+          tooltip: { callbacks: { label: c => (c.dataset.label ? c.dataset.label + ': ' : '') + toLabel(c.raw) } }
+        }
+      };
+      if (isCartesianCore || isCartesianPlugin) {
+        const horizontal = rawType === 'horizontal_bar';
+        const stacked = rawType === 'stacked_bar';
+        opts.indexAxis = horizontal ? 'y' : 'x';
+        opts.scales = {
+          x: { stacked, ticks: { color: p.textMuted }, grid: { color: p.grid2 } },
+          y: { stacked, ticks: { color: p.text, callback: v => Number(v).toLocaleString() }, grid: { color: p.grid1 } }
+        };
+      }
+      if (isPieLike || isRadial || isNoAxisPlugin) { opts.scales = undefined }
+      return opts;
+    }
+
+    const ctx = document.getElementById('myChart');
+    const chart = new Chart(ctx, { type: baseType, data: { labels, datasets }, options: buildOptions() });
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { chart.options = buildOptions(); chart.update() };
+      if (mq.addEventListener) { mq.addEventListener('change', onChange) }
+      else if (mq.addListener) { mq.addListener(onChange) }
+    }
+  </script>
+</body>
+
+</html>

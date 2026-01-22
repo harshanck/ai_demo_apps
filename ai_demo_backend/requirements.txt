@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+openai-agents
+openai
+docling
+beautifulsoup4
+faiss-cpu
+httpx
+PyPDF2
+numpy
+pandas
+ddgs

@@ -1,0 +1,388 @@
+[
+    {
+        "table_name": "Album",
+        "description": "Albums released by artists; each album belongs to one artist and can contain many tracks.",
+        "columns": [
+            {
+                "name": "AlbumId",
+                "type": "INTEGER",
+                "description": "Primary key for the album."
+            },
+            {
+                "name": "Title",
+                "type": "TEXT",
+                "description": "Album title."
+            },
+            {
+                "name": "ArtistId",
+                "type": "INTEGER",
+                "description": "Foreign key to Artist.ArtistId (album creator)."
+            }
+        ]
+    },
+    {
+        "table_name": "Artist",
+        "description": "Musical artists or bands; creators of albums and tracks.",
+        "columns": [
+            {
+                "name": "ArtistId",
+                "type": "INTEGER",
+                "description": "Primary key for the artist."
+            },
+            {
+                "name": "Name",
+                "type": "TEXT",
+                "description": "Artist or band name."
+            }
+        ]
+    },
+    {
+        "table_name": "Customer",
+        "description": "People or companies who purchase music; linked to invoices and optionally a support representative.",
+        "columns": [
+            {
+                "name": "CustomerId",
+                "type": "INTEGER",
+                "description": "Primary key for the customer."
+            },
+            {
+                "name": "FirstName",
+                "type": "TEXT",
+                "description": "Customer first name."
+            },
+            {
+                "name": "LastName",
+                "type": "TEXT",
+                "description": "Customer last name."
+            },
+            {
+                "name": "Company",
+                "type": "TEXT",
+                "description": "Company name if a business customer; nullable."
+            },
+            {
+                "name": "Address",
+                "type": "TEXT",
+                "description": "Street address."
+            },
+            {
+                "name": "City",
+                "type": "TEXT",
+                "description": "City."
+            },
+            {
+                "name": "State",
+                "type": "TEXT",
+                "description": "State or province; nullable for countries without states."
+            },
+            {
+                "name": "Country",
+                "type": "TEXT",
+                "description": "Country."
+            },
+            {
+                "name": "PostalCode",
+                "type": "TEXT",
+                "description": "Postal or ZIP code."
+            },
+            {
+                "name": "Phone",
+                "type": "TEXT",
+                "description": "Primary phone number; may include symbols like +, -, ()."
+            },
+            {
+                "name": "Fax",
+                "type": "TEXT",
+                "description": "Fax number; optional."
+            },
+            {
+                "name": "Email",
+                "type": "TEXT",
+                "description": "Email address."
+            },
+            {
+                "name": "SupportRepId",
+                "type": "INTEGER",
+                "description": "Foreign key to Employee.EmployeeId (assigned support representative); nullable."
+            }
+        ]
+    },
+    {
+        "table_name": "Employee",
+        "description": "Company staff including sales/support reps; supports hierarchical reporting and customer assignments.",
+        "columns": [
+            {
+                "name": "EmployeeId",
+                "type": "INTEGER",
+                "description": "Primary key for the employee."
+            },
+            {
+                "name": "LastName",
+                "type": "TEXT",
+                "description": "Last name."
+            },
+            {
+                "name": "FirstName",
+                "type": "TEXT",
+                "description": "First name."
+            },
+            {
+                "name": "Title",
+                "type": "TEXT",
+                "description": "Job title (e.g., Sales Support Agent)."
+            },
+            {
+                "name": "ReportsTo",
+                "type": "INTEGER",
+                "description": "Self-referencing foreign key to Employee.EmployeeId (manager); nullable."
+            },
+            {
+                "name": "BirthDate",
+                "type": "DATETIME",
+                "description": "Date of birth."
+            },
+            {
+                "name": "HireDate",
+                "type": "DATETIME",
+                "description": "Date hired."
+            },
+            {
+                "name": "Address",
+                "type": "TEXT",
+                "description": "Street address."
+            },
+            {
+                "name": "City",
+                "type": "TEXT",
+                "description": "City."
+            },
+            {
+                "name": "State",
+                "type": "TEXT",
+                "description": "State or province."
+            },
+            {
+                "name": "Country",
+                "type": "TEXT",
+                "description": "Country."
+            },
+            {
+                "name": "PostalCode",
+                "type": "TEXT",
+                "description": "Postal or ZIP code."
+            },
+            {
+                "name": "Phone",
+                "type": "TEXT",
+                "description": "Primary phone number."
+            },
+            {
+                "name": "Fax",
+                "type": "TEXT",
+                "description": "Fax number; optional."
+            },
+            {
+                "name": "Email",
+                "type": "TEXT",
+                "description": "Work email address."
+            }
+        ]
+    },
+    {
+        "table_name": "Genre",
+        "description": "Musical style categories applied to tracks (e.g., Rock, Jazz).",
+        "columns": [
+            {
+                "name": "GenreId",
+                "type": "INTEGER",
+                "description": "Primary key for the genre."
+            },
+            {
+                "name": "Name",
+                "type": "TEXT",
+                "description": "Genre name."
+            }
+        ]
+    },
+    {
+        "table_name": "Invoice",
+        "description": "Customer purchase records with billing details; parent to invoice line items.",
+        "columns": [
+            {
+                "name": "InvoiceId",
+                "type": "INTEGER",
+                "description": "Primary key for the invoice."
+            },
+            {
+                "name": "CustomerId",
+                "type": "INTEGER",
+                "description": "Foreign key to Customer.CustomerId (buyer)."
+            },
+            {
+                "name": "InvoiceDate",
+                "type": "DATETIME",
+                "description": "Date and time the invoice was created."
+            },
+            {
+                "name": "BillingAddress",
+                "type": "TEXT",
+                "description": "Billing street address."
+            },
+            {
+                "name": "BillingCity",
+                "type": "TEXT",
+                "description": "Billing city."
+            },
+            {
+                "name": "BillingState",
+                "type": "TEXT",
+                "description": "Billing state or province."
+            },
+            {
+                "name": "BillingCountry",
+                "type": "TEXT",
+                "description": "Billing country."
+            },
+            {
+                "name": "BillingPostalCode",
+                "type": "TEXT",
+                "description": "Billing postal or ZIP code."
+            },
+            {
+                "name": "Total",
+                "type": "DECIMAL(10,2)",
+                "description": "Total amount charged for the invoice."
+            }
+        ]
+    },
+    {
+        "table_name": "InvoiceLine",
+        "description": "Line items within an invoice specifying the purchased track, price, and quantity.",
+        "columns": [
+            {
+                "name": "InvoiceLineId",
+                "type": "INTEGER",
+                "description": "Primary key for the invoice line item."
+            },
+            {
+                "name": "InvoiceId",
+                "type": "INTEGER",
+                "description": "Foreign key to Invoice.InvoiceId (parent invoice)."
+            },
+            {
+                "name": "TrackId",
+                "type": "INTEGER",
+                "description": "Foreign key to Track.TrackId (purchased track)."
+            },
+            {
+                "name": "UnitPrice",
+                "type": "DECIMAL(10,2)",
+                "description": "Price per unit at time of purchase."
+            },
+            {
+                "name": "Quantity",
+                "type": "INTEGER",
+                "description": "Number of units purchased."
+            }
+        ]
+    },
+    {
+        "table_name": "MediaType",
+        "description": "Audio format or encoding used by a track (e.g., MPEG, AAC).",
+        "columns": [
+            {
+                "name": "MediaTypeId",
+                "type": "INTEGER",
+                "description": "Primary key for the media type."
+            },
+            {
+                "name": "Name",
+                "type": "TEXT",
+                "description": "Media type or format name."
+            }
+        ]
+    },
+    {
+        "table_name": "Playlist",
+        "description": "Named collections of tracks created by users or the system.",
+        "columns": [
+            {
+                "name": "PlaylistId",
+                "type": "INTEGER",
+                "description": "Primary key for the playlist."
+            },
+            {
+                "name": "Name",
+                "type": "TEXT",
+                "description": "Playlist name."
+            }
+        ]
+    },
+    {
+        "table_name": "PlaylistTrack",
+        "description": "Join table mapping tracks to playlists; supports many-to-many relation between playlists and tracks.",
+        "columns": [
+            {
+                "name": "PlaylistId",
+                "type": "INTEGER",
+                "description": "Foreign key to Playlist.PlaylistId."
+            },
+            {
+                "name": "TrackId",
+                "type": "INTEGER",
+                "description": "Foreign key to Track.TrackId."
+            }
+        ]
+    },
+    {
+        "table_name": "Track",
+        "description": "Individual songs or audio tracks; linked to an album, genre, and media type; sold via invoice lines.",
+        "columns": [
+            {
+                "name": "TrackId",
+                "type": "INTEGER",
+                "description": "Primary key for the track."
+            },
+            {
+                "name": "Name",
+                "type": "TEXT",
+                "description": "Track title."
+            },
+            {
+                "name": "AlbumId",
+                "type": "INTEGER",
+                "description": "Foreign key to Album.AlbumId; nullable for singles."
+            },
+            {
+                "name": "MediaTypeId",
+                "type": "INTEGER",
+                "description": "Foreign key to MediaType.MediaTypeId (audio format)."
+            },
+            {
+                "name": "GenreId",
+                "type": "INTEGER",
+                "description": "Foreign key to Genre.GenreId (style/category)."
+            },
+            {
+                "name": "Composer",
+                "type": "TEXT",
+                "description": "Composer or songwriter; optional."
+            },
+            {
+                "name": "Milliseconds",
+                "type": "INTEGER",
+                "description": "Track duration in milliseconds."
+            },
+            {
+                "name": "Bytes",
+                "type": "INTEGER",
+                "description": "File size in bytes; optional depending on storage."
+            },
+            {
+                "name": "UnitPrice",
+                "type": "DECIMAL(10,2)",
+                "description": "List price for the track."
+            }
+        ]
+    }
+]
